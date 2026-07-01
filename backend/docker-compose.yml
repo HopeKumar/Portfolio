@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATA_MONGODB_URI=mongodb://mongo:27017/businessos
+      - JWT_SECRET=${JWT_SECRET:-9a2444d3202e4d0d082531cd8ff7778ab9b76c8c4a45f949bb231cd8ff7778ab}
+      - RESEND_API_KEY=${RESEND_API_KEY:-mock-key}
+      - CLOUDINARY_URL=${CLOUDINARY_URL:-mock-url}
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
